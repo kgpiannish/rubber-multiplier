@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubber Multiplier</title>
+<style>
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: Arial, sans-serif; background: linear-gradient(135deg, #1e3c72, #2a5298); color: #fff; }
+h1 { margin-bottom: 30px; }
+.row { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; justify-content: center; }
+.ball { width: 180px; height: 180px; border-radius: 50%; border: none; text-align: center; font-size: 48px; font-weight: bold; color: #fff; outline: none; background: radial-gradient(circle at 30% 30%, #ff8a80, #d50000); box-shadow: inset -10px -10px 25px rgba(0,0,0,0.4), 0 10px 25px rgba(0,0,0,0.4); transition: transform 0.2s; }
+.ball.two { background: radial-gradient(circle at 30% 30%, #b9f6ca, #00a152); }
+.ball:focus { transform: scale(1.08); }
+.ball::placeholder { color: rgba(255,255,255,0.6); font-size: 28px; }
+.times { font-size: 64px; font-weight: bold; }
+#go { margin-top: 40px; padding: 15px 50px; font-size: 24px; border: none; border-radius: 40px; background: #ffd600; color: #333; cursor: pointer; font-weight: bold; }
+#go:hover { background: #ffea00; }
+#result { margin-top: 30px; font-size: 56px; font-weight: bold; min-height: 70px; }
+#confetti { position: fixed; inset: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<h1>Rubber Multiplier</h1>
+<div class="row">
+<input id="a" class="ball" type="number" placeholder="Number 1">
+<div class="times">&times;</div>
+<input id="b" class="ball two" type="number" placeholder="Number 2">
+</div>
+<button id="go">Multiply!</button>
+<div id="result"></div>
+<canvas id="confetti"></canvas>
+<script src="multiply.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
